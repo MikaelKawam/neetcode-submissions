@@ -1,0 +1,15 @@
+class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
+
+        def rec(head, n):
+            if not head:
+                return None
+
+            head.next = rec(head.next, n)
+            n[0] -= 1
+            if n[0] == 0:
+                return head.next
+            return head
+
+        
+        return rec(head, [n])
